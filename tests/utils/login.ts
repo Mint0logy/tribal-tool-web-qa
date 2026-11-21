@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { test, type TestLogger } from '../fixtures.js'
+import { expect, test, type TestLogger } from '../fixtures.js'
 
 const getRequiredEnv = (name: string): string => {
   const value = process.env[name]
@@ -14,12 +14,13 @@ const getRequiredEnv = (name: string): string => {
 export const login = async (
   page: Page,
   logger: TestLogger,
+  returnTo = '/account/subscription'
 ): Promise<void> => {
   logger.log('Login flow started')
 
   try {
-    const username = getRequiredEnv('E2E_USERNAME')
-    const password = getRequiredEnv('E2E_PASSWORD')
+    const username = getRequiredEnv('TEST_USERNAME')
+    const password = getRequiredEnv('TEST_PASSWORD')
 
     await test.step('Open the login page', async () => {
       await page.goto('/login')
@@ -39,7 +40,22 @@ export const login = async (
         .click()
     })
 
-    logger.log('Login flow completed')
+    await test.step('Verify login completed', async () => {
+      await expect(page).not.toHaveURL(
+        /\/login(?:[/?#]|$)/,
+        { timeout: 5_000 },
+      )
+    })
+
+    await test.step('Verify access to the subscription page', async () => {
+      await page.goto('/account/subscription')
+
+      await expect(page).toHaveURL(
+        /\/account\/subscription(?:[/?#]|$)/,
+        { timeout: 5_000 },
+      )
+    })
+    
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error)
     logger.log(`Login flow failed: ${message}`)

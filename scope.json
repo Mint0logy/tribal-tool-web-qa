@@ -2,6 +2,8 @@
   "tests": [
     "tests/smoke.spec.ts",
     "tests/auth/login.spec.ts",
-    "tests/security/unauthenticated-access.spec.ts"
+    "tests/auth/logout.spec.ts",
+    "tests/security/unauthenticated-access.spec.ts",
+    "tests/security/password-field.spec.ts"
   ]
 }

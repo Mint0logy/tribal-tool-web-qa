@@ -1,6 +1,6 @@
-import { expect, test } from '../fixtures.js'
-import { login } from '../utils/login.js'
-import { logout } from '../utils/logout.js'
+import { expect, test } from '../fixtures'
+import { login } from '../utils/login'
+import { logout } from '../utils/logout'
 
 test.describe('Authentication', () => {
   test('allows a signed-in user to log out', async ({ page, logger }) => {
