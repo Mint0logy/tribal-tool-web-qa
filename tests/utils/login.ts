@@ -41,19 +41,8 @@ export const login = async (
     })
 
     await test.step('Verify login completed', async () => {
-      await expect(page).not.toHaveURL(
-        /\/login(?:[/?#]|$)/,
-        { timeout: 5_000 },
-      )
-    })
-
-    await test.step('Verify access to the subscription page', async () => {
-      await page.goto('/account/subscription')
-
-      await expect(page).toHaveURL(
-        /\/account\/subscription(?:[/?#]|$)/,
-        { timeout: 5_000 },
-      )
+      await expect(page).not.toHaveURL(/\/login(?:[/?#]|$)/, { timeout: 2_000 })
+      await expect(page).toHaveURL(/\/account\/subscription(?:[/?#]|$)/)
     })
     
   } catch (error) {
