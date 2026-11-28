@@ -5,6 +5,7 @@
     "tests/auth/invalid-credentials.spec.ts",
     "tests/auth/logout.spec.ts",
     "tests/security/unauthenticated-access.spec.ts",
+    "tests/security/logout-session-invalidation.spec.ts",
     "tests/security/password-field.spec.ts"
   ]
 }
